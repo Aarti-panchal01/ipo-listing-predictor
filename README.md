@@ -225,6 +225,22 @@ python scripts/smoke_test.py --api https://ipo-listing-predictor-api.vercel.app 
 * **SME IPOs** were collected (1,071) but not modelled: fewer columns are public and the market behaves differently.
 * **Not advice.** This is a course project, not a trading tool.
 
+## The story
+
+**Why I built it.** A machine learning course project. People guess how a new share will open on its first day, and I wanted to see how much of that can be known beforehand.
+
+**What I learned**
+
+- My model didn't beat a simple guess on the size of the gain, and saying so was the most useful result
+- Information from after the event leaks in easily, so split the data by time
+- A single market signal, the grey-market premium, did better than all my features
+
+**With more time**
+
+- Judge the ideas below on new listings only, since I've already looked at this test set
+
+**Where it stands.** Finished, and live. It's not investment advice.
+
 ## Future work
 
 * Subscription **relative to recent IPOs** (for example total_x divided by the trailing median of the last
