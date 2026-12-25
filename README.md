@@ -1,5 +1,7 @@
 # Predicting listing-day returns of Indian IPOs
 
+[![tests](https://github.com/Aarti-panchal01/ipo-listing-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/Aarti-panchal01/ipo-listing-predictor/actions/workflows/ci.yml)
+
 Course project for **Machine Learning with Business Data (UE24AM342AA4), PES University**.
 
 Can we predict how an Indian mainboard IPO opens on listing day, using only what is public before
@@ -11,6 +13,8 @@ And can we explain each prediction?
 * **Report:** [`docs/report.md`](docs/report.md) · **Viva notes:** [`docs/viva_notes.md`](docs/viva_notes.md) · **Data dictionary:** [`docs/data_dictionary.md`](docs/data_dictionary.md)
 
 > Educational project. Not investment advice and not SEBI-registered advice.
+
+![The predictor, filled in with a real October 2026 IPO](docs/images/predictor.png)
 
 ## The short answer
 
@@ -220,6 +224,22 @@ python scripts/smoke_test.py --api https://ipo-listing-predictor-api.vercel.app 
 * **Open price only:** the target is the opening price; intraday moves are not modelled.
 * **SME IPOs** were collected (1,071) but not modelled: fewer columns are public and the market behaves differently.
 * **Not advice.** This is a course project, not a trading tool.
+
+## The story
+
+**Why I built it.** A machine learning course project. People guess how a new share will open on its first day, and I wanted to see how much of that can be known beforehand.
+
+**What I learned**
+
+- My model didn't beat a simple guess on the size of the gain, and saying so was the most useful result
+- Information from after the event leaks in easily, so split the data by time
+- A single market signal, the grey-market premium, did better than all my features
+
+**With more time**
+
+- Judge the ideas below on new listings only, since I've already looked at this test set
+
+**Where it stands.** Finished, and live. It's not investment advice.
 
 ## Future work
 
